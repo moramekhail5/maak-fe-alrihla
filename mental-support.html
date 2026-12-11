@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدعم النفسي | معاك في الرحلة</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="main-nav"></header>
+
+  <main class="container">
+    <div class="reveal" style="margin-bottom: 30px;">
+      <h2 style="font-size: 32px; color: var(--petrol); font-weight: 800;">مساحة الأمان والدعم النفسي</h2>
+      <p style="color: var(--misty);">صحتك النفسية لا تقل أهمية عن صحتك الجسدية. نحن هنا لنسمعك وندعمك.</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- Mood Tracker -->
+      <div class="card reveal reveal-delay-1">
+        <h3 style="color: var(--petrol); margin-bottom: 20px;">كيف تشعر اليوم؟</h3>
+        <form data-storage="moods" data-list="moods-list">
+          <div class="form-group">
+            <label>اختر حالتك المزاجية</label>
+            <select name="المزاج" class="form-control" required>
+              <option value="سعيد ومتفائل">😊 سعيد ومتفائل</option>
+              <option value="هادئ ومستقر">😌 هادئ ومستقر</option>
+              <option value="قلق أو متوتر">😟 قلق أو متوتر</option>
+              <option value="حزين">😔 حزين</option>
+              <option value="متعب نفسياً">😫 متعب نفسياً</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>هل تود كتابة ما بداخلك؟ (اختياري)</label>
+            <textarea name="ملاحظات" class="form-control" placeholder="فضفض براحتك، هذا السجل خاص بك وحدك..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">حفظ الحالة</button>
+        </form>
+        <div style="margin-top: 20px;" data-render-list="moods" id="moods-list"></div>
+      </div>
+
+      <!-- Tips & Family Role -->
+      <div class="reveal reveal-delay-2">
+        <div class="alert alert-info" style="margin-bottom: 20px;">
+          <strong>هل تعاني من قلق مستمر بسبب مرضك؟</strong><br>
+          القلق شعور طبيعي جداً، لكنه قد يمنعك من الاستمتاع بحياتك. حاول ممارسة التنفس العميق (شهيق لـ 4 ثوان، حبس لـ 4، زفير لـ 4).
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <h4 style="color: var(--petrol); margin-bottom: 10px;">دور الأسرة والمحيط</h4>
+          <p style="font-size: 15px; color: #555;">
+            الدعم الأسري هو نصف العلاج. كن سنداً لمريضك، استمع له دون إصدار أحكام، وساعده في تنظيم مواعيده وأدويتها. أحياناً مجرد وجودك بجانبه يمنحه القوة.
+          </p>
+        </div>
+
+        <div class="card" style="background: var(--sage); border: none;">
+          <h4 style="color: var(--petrol); margin-bottom: 10px;">متى تطلب المساعدة المتخصصة؟</h4>
+          <p style="font-size: 15px; color: #333;">
+            إذا استمر الشعور بالحزن أو القلق لأكثر من أسبوعين وأثر على نومك وشهيتك، فلا تتردد في استشارة طبيب نفسي. طلب المساعدة قوة وليس ضعفاً.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

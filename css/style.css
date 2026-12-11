@@ -1,0 +1,418 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+:root {
+  --petrol: #244B5A;
+  --misty: #83A6AE;
+  --coral: #D47B5B;
+  --offwhite: #F6F3EE;
+  --sage: #C6D6D1;
+  --white: #FFFFFF;
+  --text-dark: #1A3A46;
+  --shadow-sm: 0 4px 15px rgba(36, 75, 90, 0.05);
+  --shadow-md: 0 10px 30px rgba(36, 75, 90, 0.1);
+  --shadow-lg: 0 20px 40px rgba(36, 75, 90, 0.15);
+  --radius: 20px;
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background-color: var(--offwhite);
+  color: var(--text-dark);
+  line-height: 1.7;
+  direction: rtl;
+  overflow-x: hidden;
+}
+
+/* --- Animations --- */
+.reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+@keyframes pulse-coral {
+  0% { box-shadow: 0 0 0 0 rgba(212, 123, 91, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(212, 123, 91, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(212, 123, 91, 0); }
+}
+
+/* --- Navbar --- */
+.navbar {
+  background: var(--white);
+  padding: 10px 5%; /* قللنا الارتفاع من 15 لـ 8 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+.navbar.scrolled { padding: 10px 5%; box-shadow: var(--shadow-md); }
+.nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-left: 0 ; }
+.nav-brand svg { width: 50px; height: 50px; }
+.brand-text h1 { font-size: 22px; color: var(--petrol); font-weight: 800; margin-bottom: -5px; }
+.brand-text span { font-size: 12px; color: var(--misty); font-weight: 500; }
+.nav-links { display: flex; gap: 25px; align-items: center; }
+.nav-links a {
+  text-decoration: none;
+  color: var(--petrol);
+  font-weight: 700;
+  font-size: 15px;
+  position: relative;
+  transition: var(--transition);
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -5px; right: 0; width: 0; height: 3px;
+  background: var(--coral); border-radius: 3px; transition: var(--transition);
+}
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-links a:hover, .nav-links a.active { color: var(--coral); }
+
+.nav-actions { display: flex; align-items: center; gap: 15px; }
+.search-btn {
+  background: var(--offwhite); border: none; width: 40px; height: 40px; border-radius: 50%;
+  cursor: pointer; display: flex; justify-content: center; align-items: center; color: var(--petrol);
+  transition: var(--transition);
+}
+.search-btn:hover { background: var(--sage); transform: scale(1.05); }
+.btn-login {
+  background: var(--coral); /* اللون البرتقالي */
+  color: var(--white); 
+  padding: 10px 25px; 
+  border-radius: 30px;
+  text-decoration: none; 
+  font-weight: 700; 
+  font-size: 14px; 
+  display: flex; 
+  align-items: center; 
+  gap: 8px;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(212, 123, 91, 0.3); /* ظل خفيف يبرز الزرار */
+}
+
+.btn-login:hover { 
+  background: #c2694a; /* لون أغمق شوية عند الوقوف بالماوس */
+  color: var(--white);
+  transform: translateY(-2px); 
+  box-shadow: 0 6px 20px rgba(212, 123, 91, 0.4);
+}
+
+/* --- Layout & Containers --- */
+.container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+
+/* =========================================
+   NEW HERO SECTION (MATCHING REFERENCE)
+   ========================================= */
+.hero-section {
+  position: relative;
+  background-color: #F6F3EE; /* لون الخلفية الأوف وايت */
+  padding: 60px 0 120px 0; /* مساحة سفلية للكروت */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 550px;
+}
+
+/* الأشكال الخلفية (الأمواج، القلب، الأوراق) */
+.hero-bg-shapes {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-wave {
+  position: absolute;
+  top: -50px; right: 10%;
+  width: 700px; height: 700px;
+  background: #D2E3E0; /* لون السيج */
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  z-index: 0;
+  opacity: 0.7;
+}
+
+.bg-heart {
+  position: absolute;
+  top: 25%; right: 45%;
+  width: 60px; height: 60px;
+  z-index: 1;
+}
+
+.bg-leaf {
+  position: absolute;
+  bottom: -20px; left: 0;
+  width: 150px; height: 150px;
+  z-index: 1;
+}
+
+/* تنسيق الحاوية الداخلية */
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2; /* لضمان ظهور النص والصورة فوق الأشكال */
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* النصوص */
+.hero-text {
+  flex: 1;
+  max-width: 450px;
+}
+
+/* الخطوط البرتقالية الديكورية بجانب العنوان */
+.hero-lines {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 10px;
+  padding-right: 10px;
+}
+.hero-lines span {
+  display: block;
+  width: 8px; height: 25px;
+  background: var(--coral);
+  border-radius: 10px;
+  transform: rotate(-30deg);
+}
+.hero-lines span:nth-child(2) { height: 15px; transform: rotate(-10deg) translateY(5px); }
+.hero-lines span:nth-child(3) { height: 10px; transform: rotate(10deg) translateY(10px); }
+
+.hero-title {
+  font-size: 46px;
+  font-weight: 800;
+  color: var(--petrol);
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  color: var(--text-dark);
+  margin-bottom: 30px;
+  font-weight: 500;
+}
+
+.hero-btn {
+  background: var(--coral);
+  padding: 12px 35px;
+  font-size: 18px;
+}
+
+/* الصورة */
+.hero-image-container {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end; /* لدفع الصورة لليمين */
+  position: relative;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 550px;
+  border-radius: 30px;
+  object-fit: cover;
+  /* مزج الصورة مع الخلفية بظل خفيف */
+  box-shadow: 0 20px 40px rgba(36, 75, 90, 0.1); 
+}
+
+/* التجاوب مع الموبايل */
+@media (max-width: 992px) {
+  .hero-section { padding: 40px 0 100px 0; }
+  .hero-container { flex-direction: column-reverse; text-align: center; }
+  .hero-text { margin-top: 30px; }
+  .hero-lines { justify-content: center; padding-right: 0; }
+  .hero-title { font-size: 36px; }
+  .hero-image-container { justify-content: center; }
+  .bg-wave { right: -200px; top: 10%; }
+}
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 32px; border-radius: 30px; font-weight: 700; font-size: 16px;
+  text-decoration: none; cursor: pointer; border: none; transition: var(--transition); font-family: inherit;
+}
+.btn-primary { background: var(--coral); color: var(--white); animation: pulse-coral 3s infinite; }
+.btn-primary:hover { background: #c2694a; transform: translateY(-3px); box-shadow: var(--shadow-md); animation: none; }
+.btn-outline { background: transparent; color: var(--petrol); border: 2px solid var(--petrol); }
+.btn-outline:hover { background: var(--petrol); color: var(--white); transform: translateY(-3px); }
+
+/* --- Cards --- */
+.card {
+  background: var(--white); border-radius: var(--radius); padding: 30px;
+  box-shadow: var(--shadow-sm); transition: var(--transition); border: 1px solid rgba(0,0,0,0.02);
+}
+.card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.card-icon {
+  width: 70px; height: 70px; border-radius: 20px; background: var(--offwhite);
+  display: flex; justify-content: center; align-items: center; margin-bottom: 20px;
+  color: var(--petrol); font-size: 30px; transition: var(--transition);
+}
+.card:hover .card-icon { background: var(--sage); color: var(--coral); transform: scale(1.1) rotate(5deg); }
+.card h3 { font-size: 22px; color: var(--petrol); margin-bottom: 10px; font-weight: 800; }
+.card p { color: #666; font-size: 15px; margin-bottom: 20px; }
+.card-link { color: var(--coral); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+.card-link svg { transition: var(--transition); }
+.card-link:hover svg { transform: translateX(-5px); }
+
+/* --- Campaign Banner --- */
+.campaign-banner {
+  background: var(--sage); border-radius: var(--radius); padding: 40px; margin: 40px 5%;
+  display: flex; align-items: center; justify-content: space-between; gap: 30px; position: relative; overflow: hidden;
+}
+.campaign-content { flex: 1; z-index: 1; }
+.campaign-title { font-size: 32px; color: var(--petrol); font-weight: 800; margin-bottom: 10px; }
+.campaign-title span { color: var(--coral); }
+.campaign-text { font-size: 18px; color: var(--text-dark); font-weight: 500; }
+.campaign-image { flex: 1; display: flex; justify-content: flex-end; z-index: 1; }
+
+/* --- Forms & Inputs --- */
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-weight: 700; color: var(--petrol); margin-bottom: 8px; }
+.form-control {
+  width: 100%; padding: 14px 20px; border: 2px solid var(--sage); border-radius: 12px;
+  font-family: inherit; font-size: 15px; background: var(--white); color: var(--text-dark);
+  transition: var(--transition);
+}
+.form-control:focus { outline: none; border-color: var(--coral); box-shadow: 0 0 0 4px rgba(212, 123, 91, 0.1); }
+textarea.form-control { resize: vertical; min-height: 120px; }
+
+/* --- Records / Lists --- */
+.record-item {
+  background: var(--offwhite); border-radius: 15px; padding: 20px; margin-bottom: 15px;
+  border-right: 5px solid var(--misty); transition: var(--transition); position: relative;
+}
+.record-item:hover { border-right-color: var(--coral); transform: translateX(-5px); background: var(--white); box-shadow: var(--shadow-sm); }
+.record-date { font-size: 12px; color: var(--misty); font-weight: 700; display: block; margin-bottom: 10px; }
+.record-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 14px; }
+.record-details strong { color: var(--petrol); }
+
+/* --- Modals & Toasts --- */
+.toast {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+  background: var(--petrol); color: var(--white); padding: 15px 30px; border-radius: 30px;
+  font-weight: 700; box-shadow: var(--shadow-lg); opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  z-index: 9999; pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast.success { background: #2ecc71; }
+.toast.error { background: #e74c3c; }
+.toast.info { background: var(--misty); }
+
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(36, 75, 90, 0.6);
+  backdrop-filter: blur(5px); z-index: 2000; display: flex; justify-content: center; align-items: center;
+  opacity: 0; pointer-events: none; transition: var(--transition);
+}
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+.modal-content {
+  background: var(--white); width: 90%; max-width: 500px; border-radius: var(--radius);
+  padding: 40px; transform: scale(0.9); transition: var(--transition); position: relative;
+}
+.modal-overlay.active .modal-content { transform: scale(1); }
+.modal-close { position: absolute; top: 20px; left: 20px; background: var(--offwhite); border: none; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; font-size: 18px; color: var(--petrol); transition: var(--transition); }
+.modal-close:hover { background: var(--coral); color: white; transform: rotate(90deg); }
+
+/* --- Alerts --- */
+.alert { padding: 20px; border-radius: 15px; margin-bottom: 20px; font-weight: 500; border-right: 5px solid; }
+.alert-info { background: rgba(131, 166, 174, 0.15); border-color: var(--misty); color: var(--petrol); }
+.alert-warning { background: rgba(212, 123, 91, 0.15); border-color: var(--coral); color: #a14e32; }
+
+/* --- Footer --- */
+footer { background: var(--petrol); color: var(--white); padding: 50px 5% 20px; text-align: center; margin-top: 60px; }
+.footer-content { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 30px; margin-bottom: 20px; flex-wrap: wrap; gap: 20px; }
+.footer-logo { display: flex; align-items: center; gap: 15px; }
+.footer-logo svg { width: 40px; }
+.footer-text { color: var(--sage); font-size: 14px; }
+
+/* --- Responsive Design for Mobile & Tablets --- */
+@media (max-width: 992px) {
+  /* 1. القائمة العلوية */
+  .navbar {
+    flex-direction: column;
+    padding: 15px;
+    gap: 15px;
+  }
+  .nav-brand {
+    margin: 0 auto; /* توسيط اللوجو */
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+  .nav-actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* 2. الهيرو (النص والصورة) */
+  .hero-container {
+    flex-direction: column-reverse; /* الصورة فوق والكلام تحت */
+    text-align: center;
+    padding: 20px;
+    gap: 20px;
+  }
+  .hero-text {
+    max-width: 100%;
+    margin-top: 20px;
+  }
+  .hero-lines {
+    justify-content: center;
+    padding-right: 0;
+  }
+  .hero-title {
+    font-size: 32px; /* تصغير الخط شوية */
+  }
+  .hero-image-container {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-image {
+    height: 300px; /* تصغير ارتفاع الصورة */
+    width: 100%;
+  }
+  .bg-wave {
+    display: none; /* نشيل الموجة عشان متعملش زحمة */
+  }
+
+  /* 3. الكروت والجريد */
+  .grid-2, .grid-3, .grid-4 {
+    grid-template-columns: 1fr; /* الكروت تبقى تحت بعض */
+  }
+  .campaign-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 20px;
+  }
+  .campaign-image {
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  /* 4. الحاوية الرئيسية */
+  .container {
+    padding: 20px 15px;
+  }
+
+  /* 5. تصغير عناوين الصفحات الداخلية */
+  h2 { font-size: 26px !important; }
+  h3 { font-size: 20px !important; }
+}

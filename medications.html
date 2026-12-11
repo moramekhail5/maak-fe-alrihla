@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الأدوية والتذكيرات | معاك في الرحلة</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="main-nav"></header>
+
+  <main class="container">
+    <div class="reveal" style="margin-bottom: 30px;">
+      <h2 style="font-size: 32px; color: var(--petrol); font-weight: 800;">إدارة الأدوية والتذكيرات</h2>
+      <p style="color: var(--misty);">لا تنسَ جرعاتك. أضف أدويتك وحدد مواعيدها لتتابعها بانتظام.</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- Form Section -->
+      <div class="card reveal reveal-delay-1">
+        <h3 style="color: var(--petrol); margin-bottom: 20px;">إضافة دواء جديد</h3>
+        <form data-storage="medications" data-list="meds-list">
+          <div class="form-group">
+            <label>اسم الدواء</label>
+            <input type="text" name="اسم الدواء" class="form-control" placeholder="مثال: ميتفورمين 500 مجم" required>
+          </div>
+          <div class="form-group">
+            <label>الجرعة ووقت التناول</label>
+            <input type="text" name="الجرعة" class="form-control" placeholder="مثال: قرص واحد بعد الغداء" required>
+          </div>
+          <div class="form-group">
+            <label>ملاحظات إضافية</label>
+            <input type="text" name="ملاحظات" class="form-control" placeholder="مثال: مع كوب ماء كبير">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">إضافة الدواء</button>
+        </form>
+      </div>
+
+      <!-- List Section -->
+      <div class="card reveal reveal-delay-2">
+        <h3 style="color: var(--petrol); margin-bottom: 20px;">أدويتي الحالية</h3>
+        <div data-render-list="medications" id="meds-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

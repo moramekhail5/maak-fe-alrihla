@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المواعيد وتحضير الزيارة | معاك في الرحلة</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .checklist-item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; cursor: pointer; padding: 10px; background: var(--offwhite); border-radius: 10px; transition: var(--transition); }
+    .checklist-item:hover { background: var(--sage); }
+    .checklist-item input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--coral); cursor: pointer; }
+    .checklist-item label { cursor: pointer; font-weight: 500; margin: 0; color: var(--petrol); }
+  </style>
+</head>
+<body>
+  <header id="main-nav"></header>
+
+  <main class="container">
+    <div class="reveal" style="margin-bottom: 30px;">
+      <h2 style="font-size: 32px; color: var(--petrol); font-weight: 800;">المواعيد وتحضير زيارة الطبيب</h2>
+      <p style="color: var(--misty);">جهّز أسئلتك وملاحظاتك مسبقاً لتحصل على أقصى استفادة من وقتك مع الطبيب.</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- Form Section -->
+      <div>
+        <div class="card reveal reveal-delay-1" style="margin-bottom: 30px;">
+          <h3 style="color: var(--petrol); margin-bottom: 20px;">إضافة موعد أو سؤال</h3>
+          <form data-storage="appointments" data-list="appointments-list">
+            <div class="form-group">
+              <label>نوع السجل</label>
+              <select name="النوع" class="form-control" required>
+                <option value="موعد طبيب">موعد طبيب</option>
+                <option value="سؤال للطبيب">سؤال للطبيب</option>
+                <option value="ملاحظة زيارة سابقة">ملاحظة زيارة سابقة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>التفاصيل</label>
+              <textarea name="التفاصيل" class="form-control" placeholder="مثال: موعد مع دكتور الباطنة يوم الخميس الساعة 5 مساءً..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">حفظ</button>
+          </form>
+        </div>
+
+        <div class="card reveal reveal-delay-2">
+          <h3 style="color: var(--petrol); margin-bottom: 20px;">قائمة تحضير الزيارة</h3>
+          <div class="checklist-item"><input type="checkbox" id="c1"><label for="c1">جمعت نتائج التحاليل والأشعة</label></div>
+          <div class="checklist-item"><input type="checkbox" id="c2"><label for="c2">كتبت قائمة بجميع الأدوية والمكملات</label></div>
+          <div class="checklist-item"><input type="checkbox" id="c3"><label for="c3">سجلت الأعراض التي أشعر بها</label></div>
+          <div class="checklist-item"><input type="checkbox" id="c4"><label for="c4">جهزت الأسئلة التي أريد طرحها</label></div>
+        </div>
+      </div>
+
+      <!-- List Section -->
+      <div class="card reveal reveal-delay-2" style="height: fit-content;">
+        <h3 style="color: var(--petrol); margin-bottom: 20px;">سجلاتي</h3>
+        <div data-render-list="appointments" id="appointments-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

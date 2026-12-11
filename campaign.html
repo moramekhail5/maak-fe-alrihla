@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حملة صحتك مش تجربة | معاك في الرحلة</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .campaign-hero { background: linear-gradient(135deg, var(--petrol) 0%, #183642 100%); color: white; padding: 60px 5%; border-radius: var(--radius); text-align: center; margin-bottom: 40px; position: relative; overflow: hidden; }
+    .campaign-hero h1 { font-size: 48px; margin-bottom: 20px; }
+    .campaign-hero h1 span { color: var(--coral); }
+    .campaign-hero p { font-size: 20px; color: var(--sage); max-width: 700px; margin: 0 auto; }
+    
+    .quiz-card { text-align: center; padding: 40px; }
+    .quiz-options { display: flex; justify-content: center; gap: 20px; margin-top: 20px; }
+    .quiz-btn { padding: 15px 40px; border-radius: 30px; font-weight: 700; font-size: 18px; cursor: pointer; border: none; transition: var(--transition); }
+    .btn-true { background: var(--sage); color: var(--petrol); }
+    .btn-true:hover { background: #b0c4be; transform: scale(1.05); }
+    .btn-false { background: var(--coral); color: white; }
+    .btn-false:hover { background: #c2694a; transform: scale(1.05); }
+    .quiz-result { margin-top: 20px; font-weight: 700; font-size: 18px; display: none; }
+  </style>
+</head>
+<body>
+  <header id="main-nav"></header>
+
+  <main class="container">
+    <section class="campaign-hero reveal">
+      <h1>صحتك مش <span>تجربة</span></h1>
+      <p>مش كل اللي تسمعه صح.. اتأكد قبل ما تصدق. المعلومات الطبية الخاطئة قد تؤذي صحتك، وتؤخر علاجك.</p>
+    </section>
+
+    <div class="grid-2" style="align-items: center;">
+      <div class="reveal reveal-delay-1">
+        <h2 style="color: var(--petrol); font-size: 32px; margin-bottom: 20px;">لماذا هذه الحملة؟</h2>
+        <p style="font-size: 18px; color: #555; margin-bottom: 20px; line-height: 1.8;">
+          في عصر السوشيال ميديا، تنتشر الوصفات المنزلية والعلاجات المجهولة تحت اسم "الطب البديل". نحن في «معاك في الرحلة» نهدف إلى نشر الوعي بأهمية الاعتماد على المصادر الطبية الموثوقة والطبيب المختص فقط.
+        </p>
+        <ul style="font-size: 16px; color: var(--petrol); font-weight: 700; line-height: 2;">
+          <li>✅ لا تتناول أدوية بدون وصفة طبية.</li>
+          <li>✅ لا تشارك بياناتك الصحية مع مجهولين.</li>
+          <li>✅ لا توقف أدويتك المزمنة لصالح أعشاب مجهولة.</li>
+        </ul>
+      </div>
+
+      <div class="card quiz-card reveal reveal-delay-2">
+        <h3 style="color: var(--petrol); margin-bottom: 10px;">اختبر معلوماتك</h3>
+        <p style="color: var(--misty); margin-bottom: 20px;">هل هذه المعلومة صحيحة؟</p>
+        <h4 style="font-size: 22px; color: var(--text-dark); margin-bottom: 10px;">"يمكنني إيقاف دواء الضغط إذا أصبحت أشعر بتحسن؟"</h4>
+        
+        <div class="quiz-options">
+          <button class="quiz-btn btn-true" onclick="checkQuiz(true)">صح</button>
+          <button class="quiz-btn btn-false" onclick="checkQuiz(false)">خطأ</button>
+        </div>
+        
+        <div id="quizResult" class="quiz-result"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+  <script src="js/main.js"></script>
+  <script>
+    function checkQuiz(answer) {
+      const resultEl = document.getElementById('quizResult');
+      resultEl.style.display = 'block';
+      
+      if (answer === false) {
+        resultEl.style.color = '#2ecc71';
+        resultEl.innerHTML = '✅ إجابة صحيحة! دواء الضغط ينظم الضغط ولكن لا يشفيه. التوقف عنه يعيد الضغط للارتفاع وقد يسبب جلطات. لا توقفه إلا بإشراف طبيبك.';
+      } else {
+        resultEl.style.color = '#e74c3c';
+        resultEl.innerHTML = '❌ إجابة خاطئة. الشعور بالتحسن هو بفضل الدواء! إيقافه دون استشارة الطبيب قد يعرضك لمضاعفات خطيرة.';
+      }
+    }
+  </script>
+</body>
+</html>

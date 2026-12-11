@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المتابعة اليومية | معاك في الرحلة</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="main-nav"></header>
+
+  <main class="container">
+    <div class="reveal" style="margin-bottom: 30px;">
+      <h2 style="font-size: 32px; color: var(--petrol); font-weight: 800;">المتابعة اليومية</h2>
+      <p style="color: var(--misty);">سجل أعراضك وعاداتك اليومية لتكوين صورة واضحة عن تقدمك.</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- Symptoms Section -->
+      <div>
+        <div class="card reveal reveal-delay-1">
+          <h3 style="color: var(--coral); margin-bottom: 20px;">تسجيل الأعراض</h3>
+          <form data-storage="symptoms" data-list="symptoms-list">
+            <div class="form-group">
+              <label>ما هو العَرَض الذي تشعر به؟</label>
+              <input type="text" name="العرض" class="form-control" placeholder="مثال: صداع، إرهاق، دوخة" required>
+            </div>
+            <div class="form-group">
+              <label>مستوى الشدة (1 إلى 10)</label>
+              <input type="range" name="الشدة" min="1" max="10" value="5" class="form-control" style="padding: 0; height: 40px;" oninput="this.nextElementSibling.value = this.value">
+              <output style="font-weight: bold; color: var(--petrol);">5</output>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">تسجيل العَرَض</button>
+          </form>
+        </div>
+        <div class="card reveal" style="margin-top: 20px;">
+          <h4 style="color: var(--petrol); margin-bottom: 15px;">آخر الأعراض المسجلة</h4>
+          <div data-render-list="symptoms" id="symptoms-list"></div>
+        </div>
+      </div>
+
+      <!-- Habits Section -->
+      <div>
+        <div class="card reveal reveal-delay-2">
+          <h3 style="color: var(--misty); margin-bottom: 20px;">تسجيل العادات</h3>
+          <form data-storage="habits" data-list="habits-list">
+            <div class="form-group">
+              <label>شرب الماء</label>
+              <select name="الماء" class="form-control" required>
+                <option value="أقل من لتر">أقل من لتر</option>
+                <option value="1-2 لتر">1-2 لتر</option>
+                <option value="أكثر من 2 لتر">أكثر من 2 لتر</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>النوم (بالساعات)</label>
+              <input type="number" name="النوم" class="form-control" placeholder="مثال: 7" required>
+            </div>
+            <div class="form-group">
+              <label>ملاحظات أخرى</label>
+              <input type="text" name="ملاحظات" class="form-control" placeholder="مثال: مشيت 30 دقيقة">
+            </div>
+            <button type="submit" class="btn btn-outline" style="width: 100%;">تسجيل العادات</button>
+          </form>
+        </div>
+        <div class="card reveal" style="margin-top: 20px;">
+          <h4 style="color: var(--petrol); margin-bottom: 15px;">آخر العادات المسجلة</h4>
+          <div data-render-list="habits" id="habits-list"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التحاليل والمصطلحات | معاك في الرحلة</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .term-card { background: var(--offwhite); padding: 15px; border-radius: 10px; margin-bottom: 10px; border-right: 4px solid var(--misty); }
+    .term-title { font-weight: 800; color: var(--petrol); margin-bottom: 5px; }
+    .term-desc { font-size: 14px; color: #666; }
+  </style>
+</head>
+<body>
+  <header id="main-nav"></header>
+
+  <main class="container">
+    <div class="reveal" style="margin-bottom: 30px;">
+      <h2 style="font-size: 32px; color: var(--petrol); font-weight: 800;">سجل التحاليل وقاموس المصطلحات</h2>
+      <p style="color: var(--misty);">احتفظ بنتائج تحاليلك، وافهم معاني المصطلحات الطبية ببساطة.</p>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <!-- Form Section -->
+        <div class="card reveal reveal-delay-1" style="margin-bottom: 30px;">
+          <h3 style="color: var(--petrol); margin-bottom: 20px;">إضافة تحليل جديد</h3>
+          <form data-storage="labs" data-list="labs-list">
+            <div class="form-group">
+              <label>نوع التحليل</label>
+              <input type="text" name="نوع التحليل" class="form-control" placeholder="مثال: سكر صائم، صورة دم كاملة" required>
+            </div>
+            <div class="form-group">
+              <label>النتيجة</label>
+              <input type="text" name="النتيجة" class="form-control" placeholder="مثال: 95 mg/dL" required>
+            </div>
+            <div class="form-group">
+              <label>المعدل الطبيعي (إن وجد)</label>
+              <input type="text" name="المعدل الطبيعي" class="form-control" placeholder="مثال: 70-100">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">حفظ النتيجة</button>
+          </form>
+        </div>
+        
+        <!-- List Section -->
+        <div class="card reveal reveal-delay-2">
+          <h3 style="color: var(--petrol); margin-bottom: 20px;">نتائجي السابقة</h3>
+          <div data-render-list="labs" id="labs-list"></div>
+        </div>
+      </div>
+
+      <!-- Dictionary Section -->
+      <div class="card reveal reveal-delay-2">
+        <h3 style="color: var(--petrol); margin-bottom: 20px;">قاموس المصطلحات الطبية</h3>
+        
+        <div class="term-card">
+          <div class="term-title">HbA1c (الهيموجلوبين السكري)</div>
+          <div class="term-desc">يعكس متوسط مستوى السكر في الدم خلال آخر 3 أشهر، وهو مؤشر مهم لمتابعة السكري.</div>
+        </div>
+        
+        <div class="term-card">
+          <div class="term-title">LDL (الكوليسترول الضار)</div>
+          <div class="term-desc">نوع من الكوليسترول يتراكم في الشرايين ويزيد من خطر أمراض القلب، يفضل أن يكون منخفضاً.</div>
+        </div>
+
+        <div class="term-card">
+          <div class="term-title">HDL (الكوليسترول النافع)</div>
+          <div class="term-desc">يساعد في إزالة الكوليسترول الضار من الشرايين، يفضل أن يكون مرتفعاً.</div>
+        </div>
+
+        <div class="term-card">
+          <div class="term-title">eGFR (معدل الترشيح الكبيبي)</div>
+          <div class="term-desc">تحليل يقيس كفاءة عمل الكلى وتصفية الدم من السموم.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم | معاك في الرحلة</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .stat-card { text-align: center; padding: 30px; border-top: 5px solid var(--misty); }
+    .stat-number { font-size: 42px; font-weight: 800; color: var(--petrol); display: block; margin-bottom: 5px; }
+    .stat-label { font-size: 15px; color: var(--misty); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header id="main-nav"></header>
+
+  <main class="container">
+    <div class="reveal" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px;">
+      <div>
+        <h2 style="font-size: 32px; color: var(--petrol); font-weight: 800;">مرحباً بك في لوحة التحكم 👋</h2>
+        <p style="color: var(--misty);">نظرة سريعة على تقدمك الصحي في رحلتك.</p>
+      </div>
+      <button class="btn btn-outline" id="resetBtn" style="border-color: var(--coral); color: var(--coral);">إعادة تعيين البيانات</button>
+    </div>
+
+    <div class="grid-4">
+      <div class="card stat-card reveal reveal-delay-1">
+        <span class="stat-number" id="statMeds">0</span>
+        <span class="stat-label">أدوية مسجلة</span>
+      </div>
+      <div class="card stat-card reveal reveal-delay-2" style="border-top-color: var(--coral);">
+        <span class="stat-number" id="statSymptoms">0</span>
+        <span class="stat-label">أعراض ومتابعات</span>
+      </div>
+      <div class="card stat-card reveal reveal-delay-3" style="border-top-color: var(--petrol);">
+        <span class="stat-number" id="statLabs">0</span>
+        <span class="stat-label">تحاليل مسجلة</span>
+      </div>
+      <div class="card stat-card reveal reveal-delay-3">
+        <span class="stat-number" id="statMoods">0</span>
+        <span class="stat-label">تسجيلات مزاج</span>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top: 40px;">
+      <div class="card reveal">
+        <h3 style="color: var(--petrol); margin-bottom: 20px;">روابط سريعة</h3>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <a href="daily-tracking.html" class="btn btn-outline" style="justify-content: space-between;">تسجيل أعراض اليوم <span>←</span></a>
+          <a href="medications.html" class="btn btn-outline" style="justify-content: space-between;">إضافة دواء جديد <span>←</span></a>
+          <a href="appointments.html" class="btn btn-outline" style="justify-content: space-between;">تحضير زيارة الطبيب <span>←</span></a>
+        </div>
+      </div>
+
+      <div class="card reveal reveal-delay-1">
+        <h3 style="color: var(--petrol); margin-bottom: 20px;">النصيحة اليومية</h3>
+        <div style="background: var(--offwhite); padding: 20px; border-radius: 15px; border-right: 5px solid var(--coral);">
+          <p style="font-size: 18px; font-weight: 700; color: var(--petrol); margin-bottom: 10px;" id="dailyQuote">جاري التحميل...</p>
+          <button class="btn btn-primary" style="padding: 8px 20px; font-size: 14px;" onclick="changeQuote()">اقتباس آخر</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      updateDashboard();
+      changeQuote();
+      
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        if(confirm('هل أنت متأكد من مسح جميع بياناتك التجريبية؟')) {
+          localStorage.clear();
+          updateDashboard();
+          App.showToast('تم مسح جميع البيانات.', 'info');
+        }
+      });
+    });
+
+    function updateDashboard() {
+      document.getElementById('statMeds').textContent = App.storage.get('medications').length;
+      document.getElementById('statSymptoms').textContent = App.storage.get('symptoms').length;
+      document.getElementById('statLabs').textContent = App.storage.get('labs').length;
+      document.getElementById('statMoods').textContent = App.storage.get('moods').length;
+    }
+
+    const quotes = [
+      "كل خطوة صغيرة اليوم، هي صحة أفضل غداً.",
+      "الاعتناء بنفسك ليس رفاهية، بل ضرورة.",
+      "لست وحدك في هذه الرحلة.",
+      "التقدم لا يُقاس بالسرعة، بل بالاستمرار.",
+      "طلب المساعدة قوة وليس ضعفاً.",
+      "يومك السيئ لا يحدد مستقبلك."
+    ];
+    function changeQuote() {
+      const el = document.getElementById('dailyQuote');
+      el.style.opacity = 0;
+      setTimeout(() => {
+        el.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+        el.style.opacity = 1;
+      }, 200);
+    }
+  </script>
+</body>
+</html>

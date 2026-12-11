@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المكتبة الطبية | معاك في الرحلة</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .article-card { cursor: pointer; }
+    .article-content { display: none; margin-top: 15px; padding-top: 15px; border-top: 1px dashed var(--sage); font-size: 15px; color: #555; animation: fadeIn 0.4s ease; }
+    .article-card.expanded .article-content { display: block; }
+    .article-card.expanded { border-color: var(--coral); }
+  </style>
+</head>
+<body>
+  <header id="main-nav"></header>
+
+  <main class="container">
+    <div class="reveal" style="margin-bottom: 30px;">
+      <h2 style="font-size: 32px; color: var(--petrol); font-weight: 800;">المكتبة الطبية الموثوقة</h2>
+      <p style="color: var(--misty);">افهم حالتك ببساطة، وتأكد من المعلومات قبل تصديقها.</p>
+    </div>
+
+    <h3 style="color: var(--petrol); margin-bottom: 20px;">الأمراض المزمنة الشائعة</h3>
+    <div class="grid-3">
+      <div class="card article-card reveal reveal-delay-1" onclick="this.classList.toggle('expanded')">
+        <h4 style="color: var(--coral); margin-bottom: 10px;">داء السكري</h4>
+        <p>كيف تتعايش مع السكري وتتحكم في مستويات السكر؟</p>
+        <div class="article-content">
+          السكري ليس نهاية العالم. مع النظام الغذائي الصحي، وممارسة الرياضة، والالتزام بالأدوية، يمكنك العيش حياة طبيعية تماماً. احرص على فحص قدميك يومياً وشرب الماء بكثرة.
+        </div>
+      </div>
+      <div class="card article-card reveal reveal-delay-2" onclick="this.classList.toggle('expanded')">
+        <h4 style="color: var(--coral); margin-bottom: 10px;">ارتفاع ضغط الدم</h4>
+        <p>القاتل الصامت.. كيف تحميه من مضاعفات الضغط؟</p>
+        <div class="article-content">
+          الضغط المرتفع قد لا تظهر له أعراض، لذا سمي بالقاتل الصامت. يجب قياسه بانتظام، وتقليل الملح في الطعام، والابتعاد عن التوتر والانفعالات الشديدة.
+        </div>
+      </div>
+      <div class="card article-card reveal reveal-delay-3" onclick="this.classList.toggle('expanded')">
+        <h4 style="color: var(--coral); margin-bottom: 10px;">الربو</h4>
+        <p>كيف تتنفس بسهولة وتتحكم في نوبات الربو؟</p>
+        <div class="article-content">
+          تجنب المحفزات مثل الغبار والدخان. احتفظ دائماً ببخاخ الإنقاذ (الموسع للشعب) معك. الالتزام بالبخاخ الوقائي يقلل من تكرار النوبات بشكل كبير.
+        </div>
+      </div>
+    </div>
+
+    <h3 style="color: var(--petrol); margin: 40px 0 20px;">تفنيد الخرافات الطبية (صح أم خطأ؟)</h3>
+    <div class="grid-2">
+      <div class="card reveal">
+        <h4 style="color: var(--coral);">الخرافة: "الأدوية تضعف المناعة"</h4>
+        <p style="margin-top: 10px;"><strong>الحقيقة:</strong> خطأ تماماً. الأدوية الموصوفة (مثل أدوية الضغط والسكري) تنقذ حياتك وتحمي أعضاءك من المضاعفات. التوقف عنها بدون استشارة الطبيب هو الخطر الحقيقي.</p>
+      </div>
+      <div class="card reveal reveal-delay-1">
+        <h4 style="color: var(--coral);">الخرافة: "العسل يشفي السكري"</h4>
+        <p style="margin-top: 10px;"><strong>الحقيقة:</strong> العسل هو سكر طبيعي ويرفع مستويات الجلوكوز في الدم تماماً مثل السكر العادي. لا يمكن الاعتماد عليه كعلاج لمرضى السكري.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="main-footer"></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
